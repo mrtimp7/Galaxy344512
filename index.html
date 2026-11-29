@@ -15,14 +15,18 @@
   --display:'Fraunces',Georgia,serif; --text:'Source Serif 4',Georgia,serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-padding-top:24px}
 body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.75 var(--text);
   background:radial-gradient(1200px 600px at 15% -10%,#241c5c 0,transparent 60%),var(--space)}
 .wrap{display:grid;grid-template-columns:220px minmax(0,680px);gap:56px;justify-content:center;padding:48px 24px 120px}
 nav{position:sticky;top:32px;align-self:start;font-size:15px}
 nav h2{font:600 15px var(--text);color:var(--muted);margin:0 0 12px}
 nav a{display:block;color:var(--muted);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid var(--line)}
-nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--mor);outline:none}
+nav a{position:relative;border-radius:0 8px 8px 0;transition:color .25s,background .25s,border-color .25s}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--mor);background:rgba(160,119,255,.08);outline:none}
+nav a.active{color:var(--ink);font-weight:600;border-left-color:var(--star);background:linear-gradient(90deg,rgba(243,201,105,.16),transparent 90%)}
+nav a.active::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--star);box-shadow:0 0 10px var(--star)}
+@media (prefers-reduced-motion:reduce){nav a{transition:none}}
 main{min-width:0}
 .cover{padding:64px 0 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
 .star{color:var(--star);font-size:28px;margin:0}
@@ -64,6 +68,11 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"+ ";color:var(--mor)}
 details[open] summary::before{content:"– "}
 details p{margin:10px 0 0;color:var(--muted)}
+@keyframes reveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+details[open]>*:not(summary){animation:reveal .45s cubic-bezier(.2,.7,.2,1) both}
+.answer{animation:reveal .45s cubic-bezier(.2,.7,.2,1) both}
+summary{transition:color .2s}
+summary:hover{color:var(--star)}
 .closing{font:400 26px/1.4 var(--display);color:var(--ink);border-top:1px solid var(--line);padding-top:32px}
 @media (max-width:880px){.wrap{grid-template-columns:1fr;gap:24px}nav{position:static}.cover h1{font-size:44px}.rank{grid-template-columns:1fr;gap:4px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -89,25 +98,28 @@ details p{margin:10px 0 0;color:var(--muted)}
 <header class="cover">
   <p class="star">✦</p>
   <h1>Galaxy Haxball<br>Admin Kitabı</h1>
-  <p>Oda adminleri ve yetkililer için sade bir el kılavuzu.</p>
+  <p>Yeni gelen yetkililer için sade bir el kılavuzu.</p>
   <p>Kaynak: Admin Kılavuzu ve SSS, 10.11.2026</p>
 </header>
 
 <section id="giris">
   <h2 class="ch">Giriş</h2>
   <p class="ch-intro">Yetkiler egoyu beslemek için değil, sunucu kalitesini korumak içindir.</p>
-  <p>Admin olarak ilk amacımız oyunculara adil, huzurlu ve eğlenceli bir oyun ortamı sunmaktır. Bu kitap, bu görevi nasıl yapacağını kısa ve net biçimde anlatır.</p>
+  <p>Aramıza hoş geldin. Bu kitap, ekibe yeni katılan yetkililerin ilk günden itibaren neyi, neden ve nasıl yapacağını kısa ve net biçimde anlatmak için hazırlandı. İlk amacımız oyunculara adil, huzurlu ve eğlenceli bir oyun ortamı sunmaktır.</p>
   <div class="note"><b>Kural bilinci:</b> Bu rehberi okuyan herkes kuralları bildiğini kabul eder. “Bilmiyordum” bir mazeret değildir.</div>
 </section>
 
 <section id="ilk-adimlar">
   <h2 class="ch">1. İlk adımlar</h2>
   <p class="ch-intro">Kurulum üç adımda tamamlanır.</p>
-  <ul class="plain">
-    <li><b>Adminliği aktif et.</b> #admin-komut kanalında <code>!adminliğimiver</code> yaz.</li>
-    <li><b>Kontrol et.</b> Aynı kanalda <code>!odalardaadminmiyim</code> yazarak yetkinin tanımlandığını gör.</li>
-    <li><b>Komutları öğren.</b> Odalarda kullanabileceğin komutlar için <code>!adminodakomutları</code> yaz.</li>
-  </ul>
+  <details>
+    <summary>İlk kuralları oku ve sana açılan ticket’a gel</summary>
+    <ul class="plain" style="margin-top:12px">
+      <li><b>Adminliği aktif et.</b> #admin-komut kanalında <code>!adminliğimiver</code> yaz.</li>
+      <li><b>Kontrol et.</b> Aynı kanalda <code>!odalardaadminmiyim</code> yazarak yetkinin tanımlandığını gör.</li>
+      <li><b>Komutları öğren.</b> Odalarda kullanabileceğin komutlar için <code>!adminodakomutları</code> yaz.</li>
+    </ul>
+  </details>
 </section>
 
 <section id="ranklar">
@@ -303,6 +315,46 @@ function Cases() {
 }
 
 ReactDOM.createRoot(document.getElementById("cases")).render(<Cases />);
+</script>
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('nav a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function easeInOut(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.getElementById(a.getAttribute('href').slice(1));
+      if (!target) return;
+      e.preventDefault();
+      var start = window.pageYOffset;
+      var end = target.getBoundingClientRect().top + start - 24;
+      var dist = end - start;
+      var dur = reduce ? 0 : 900;
+      var t0= null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        window.scrollTo(0, start + dist * easeInOut(p));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      if (dur === 0) window.scrollTo(0, end);
+      else requestAnimationFrame(step);
+      history.replaceState(null, '', '#' + target.id);
+    });
+  });
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+      var a = byId[e.target.id];
+      if (a) { a.classList.add('active'); a.setAttribute('aria-current', 'true'); }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
+})();
 </script>
 </body>
 </html>
