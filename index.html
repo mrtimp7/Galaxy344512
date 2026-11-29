@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galaxy Haxball — Admin Kitabı</title>
+<meta name="description" content="Yeni gelen yetkililer için Galaxy Haxball admin el kılavuzu: ceza ilkeleri, çağrı kuralları, örnek olaylar ve sık sorulan sorular.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Galaxy Haxball — Admin Kitabı">
+<meta property="og:description" content="Yeni gelen yetkililer için admin el kılavuzu: ceza ilkeleri, çağrı kuralları, örnek olaylar ve SSS.">
+<meta property="og:site_name" content="Galaxy Haxball">
+<meta name="theme-color" content="#0c0a1d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
@@ -118,7 +124,20 @@ summary:hover{color:var(--star)}
       <li><b>Adminliği aktif et.</b> #admin-komut kanalında <code>!adminliğimiver</code> yaz.</li>
       <li><b>Kontrol et.</b> Aynı kanalda <code>!odalardaadminmiyim</code> yazarak yetkinin tanımlandığını gör.</li>
       <li><b>Komutları öğren.</b> Odalarda kullanabileceğin komutlar için <code>!adminodakomutları</code> yaz.</li>
+      <li><b>Bilmediğin komut mu var?</b> #⌨・admin-komut kanalının sabitlenmiş mesajlarında ilgili bütün komutlar yer alır. Hepsini oradan öğrenip uygulayabilirsin.</li>
     </ul>
+  <h3>Oda komutları</h3>
+  <p>Aşağıdaki komutlar yalnızca oyun içinde çalışır.</p>
+  <dl>
+    <div class="rank"><dt><code>!mute (dk) (id)</code></dt><dd>Oyuncuyu belirtilen dakika süreyle susturur. Örnek: <code>!mute 3 13</code></dd></div>
+    <div class="rank"><dt>Id öğrenme</dt><dd>Mesaj kısmına # yazın. Çıkan listede yön tuşlarıyla oyuncunun nickini bulun ve tab tuşuna basın. Sonra # işaretini silin.</dd></div>
+    <div class="rank"><dt><code>!a (mesaj)</code></dt><dd>Yazdığınız mesajı yalnızca adminler görür. Örnek: <code>!a sa</code></dd></div>
+    <div class="rank"><dt><code>!bb</code></dt><dd>Chat kısmına yazılırsa bot sizi odadan kickler.</dd></div>
+    <div class="rank"><dt><code>!susun</code></dt><dd>Odadaki yazışmaları yalnızca adminler görür.</dd></div>
+    <div class="rank"><dt><code>!konuşun</code></dt><dd><code>!susun</code> komutunun etkisini kaldırır.</dd></div>
+    <div class="rank"><dt><code>!avatarınısil (id)</code></dt><dd>Kullanıcının avatarını siler. Küfürlü avatarları yasaklamak için eklendi.</dd></div>
+    <div class="rank"><dt><code>!avatarınısal (id)</code></dt><dd>Avatar cezasını kaldırır.</dd></div>
+  </dl>
   </details>
 </section>
 
@@ -146,7 +165,7 @@ summary:hover{color:var(--star)}
   </ul>
 
   <h3>Kademeli mute</h3>
-  <p>Flood, kışkırtma, ailevi veya dini olmayan hafif küfür ve aşırı toksiklikte uygulanır.</p>
+  <p>Flood, kışkırtma, ailevi veya dini olmayan hafif küfür ve aşırı toksiklikte uygulanır. Mute için <code>!mute (dk) (id)</code> komutunu kullanın, örneğin <code>!mute 3 13</code>. Id’yi bulma adımları için 1. bölümdeki oda komutlarına bakın.</p>
   <div class="ladder" role="list">
     <div class="step" role="listitem"><b>İhlal 1</b><span>3 dakika mute</span></div>
     <div class="step" role="listitem"><b>İhlal 2</b><span>6 dakika mute</span></div>
@@ -154,7 +173,7 @@ summary:hover{color:var(--star)}
   </div>
 
   <h3>Adminle tartışma</h3>
-  <p>Sizi tartışmaya çekmeye çalışan oyuncuyu uyarın. Konu uzarsa olayın soğuması için 3 dakika mute atın.</p>
+  <p>Sizi tartışmaya çekmeye çalışan oyuncuyu uyarın. Konu uzarsa olayın soğuması için 3 dakika mute atın. Bunun için <code>!susun</code> ve <code>!konuşun</code> komutlarını kullanabilirsiniz.</p>
 
   <h3>Küfürde kritik ayrım: kime yöneldiğine bak</h3>
   <p>Aynı kelime farklı sonuçlar doğurabilir. Belirleyici olan, küfrün kime yöneldiğidir.</p>
@@ -163,6 +182,14 @@ summary:hover{color:var(--star)}
     <li><b>“Lagı sikeyim.”</b> Genel bir tepki. Ceza yok.</li>
     <li><b>“Aptal herif.”</b> Bir oyuncuya hafif hakaret. Kademeli mute: 3 dk, 6 dk, sonra ban.</li>
     <li><b>“Ananı sikeyim.”</b> Bir oyuncunun ailesini hedef alıyor. Direkt ban.</li>
+  </ul>
+
+  <h3>ADK ve “piç” kullanımı</h3>
+  <p><b>ADK</b>, “ananı sikeyim” ifadesinin kısaltmasıdır ve direkt ban gerektirir. Kelimenin nasıl kullanıldığı da önemlidir.</p>
+  <ul class="plain">
+    <li><b>Normal şartlarda “piç”</b> ADK sayılır ve direkt ban gerektirir.</li>
+    <li><b>Övgü veya şaka amaçlı kullanım</b> ADK sayılmaz. Örneğin “vay piç ne goll attın” diyen oyuncuya ban atılmaz.</li>
+    <li><b>Hakaret veya troll amaçlı kullanım</b> ADK kapsamındadır. Örneğin “çık lan troll piç” diyen oyuncu ADK’dan banlanır.</li>
   </ul>
 
   <h3>Cezasız durumlar</h3>
@@ -175,10 +202,13 @@ summary:hover{color:var(--star)}
   <p class="ch-intro">Hızlı müdahale ve kapalı kapı iletişimi.</p>
   <ul class="plain">
     <li><b>5 dakika kuralı.</b> #admin-çağır kanalındaki bildirime en geç 5 dakika içinde müdahale edilir.</li>
+    <li><b>Önce log, sonra giriş.</b> Çağrıya tik attıktan sonra ilgili odanın logları kontrol edilmeden odaya gidilmez. Önce log kontrol edilir, ardından odaya girilip işlem yapılır.</li>
     <li><b>Emoji bırakma.</b> Bildirimi alan admin mesaja emoji bırakır. Emoji bırakılan çağrıya başka admin müdahale etmez.</li>
-    <li><b>Gizli iletişim.</b> Odada yalnızca adminlerin göreceği mesaj için <code>!a &lt;mesajınız&gt;</code> kullanın.</li>
+    <li><b>Gizli iletişim.</b> Odada yalnızca adminlerin göreceği mesaj için <code>!a &lt;mesajınız&gt;</code> kullanın. Örnek: <code>!a sa</code>.</li>
+    <li><b>Yazışmayı kapatma.</b> <code>!susun</code> ile odadaki yazışmaları yalnızca adminler görür. <code>!konuşun</code> ile bu durum kaldırılır.</li>
     <li><b>Admin tartışması yasak.</b> Odalarda adminler birbiriyle tartışamaz. Şikayet varsa Discord üzerinden yetkililere iletilir.</li>
     <li><b>DM yasak.</b> Sorun yaşayan oyuncuları Discord bileti (ticket) açmaya yönlendirin. Yetkililere DM ile yazmayın.</li>
+    <li><b>Üslup.</b> Oyuncularla konuşurken özenli olun. Adminler hiçbir üyeden üstün değildir. Üslup şikayetleri admin aleyhine değerlendirilir, bu yüzden diyaloğu seviyeli tutun.</li>
   </ul>
 </section>
 
@@ -190,9 +220,18 @@ summary:hover{color:var(--star)}
     <li><b>Odada olan odada kalır.</b> Başka odada küfür edip kaçan oyuncuyu, şu an oynadığı odada banlayamazsınız. Bunun yerine #oyuncu-takip kanalına yazın. Örnek: <code>Oda 1 mrtimp (sebep)</code>. Süreklilik varsa #ceza-başvuru kanalına iletin.</li>
     <li><b>!vote.</b> Adminler oyun içinde <code>!vote</code> kullanamaz. Bu komut yalnızca oyuncular içindir.</li>
     <li><b>Dış ban ve mute.</b> Discord üzerinden ban veya mute atma yetkisi yalnızca Mor Admin rolü ve üstündedir.</li>
+    <li><b>Avatar.</b> Uygunsuz avatarlar için #⌨・admin-komut kanalının sabitlenmiş mesajındaki avatar silme komutunu ve yaptırımları kullanın. Avatarı silmek için <code>!avatarınısil (id)</code>, avatar cezasını kaldırmak için <code>!avatarınısal (id)</code> kullanılır. Avatar silmeyen oyuncuyu odadan kicklemek doğru değildir.</li>
     <li><b>Kara liste.</b> İhlalin süreklilik göstermesi gerekir. #ceza-başvuru kanalında şablonu doldurup onay için sırayla Oda Admini, Admin, Admin Sorumlusu, Üst Düzey Sorumlu ve Yönetici rollerini etiketleyin.</li>
     <li><b>4v4 olursa.</b> <code>!afklar</code> yazarak AFK oyuncuyu izleyiciye alın. Olmazsa oyunculardan birini “tekrar gel” diyerek kickleyin.</li>
     <li><b>Aktif olamayacağınız süre.</b> Ticket açıp Admin Sorumlusu ekibine süreyi ve mazeretinizi bildirin. Bildirilmeyen uzun aktifsizlikte yetki alınır.</li>
+  </ul>
+  <h3>Oda seviyeleri</h3>
+  <ul class="plain">
+    <li><b>Acemi odası.</b> Ağır acemiler hariç tüm oyuncular oynayabilir.</li>
+    <li><b>Ağır acemi odası.</b> Yalnızca ağır acemiler oynayabilir; gerisi banlanır. Ancak oyuncu ağır acemi odasında oynamadığı sürece, sırf “üst odaya git” diye kimse banlanamaz.</li>
+    <li><b>HP, Orta ve Orta Acemi odaları.</b> Seviyesi yetersiz oyuncular alt odalara gönderilir.</li>
+    <li><b>Yetersiz seviyedeki oyuncular.</b> Üst odalarda oynamaları yönünde kimseye tavsiye verilmez.</li>
+    <li><b>HP oyuncular.</b> Ağır acemi odaları hariç her odada oynayabilir.</li>
   </ul>
 </section>
 
@@ -266,11 +305,11 @@ const cases = [
     k: "“Ez” ve “bb” süreklilik kazanırsa kademeli mute uygulanır." },
   { t: "Oda 1’den Oda 2’ye kaçan oyuncu", d: "Oyuncu Oda 1’de ağır küfür edip Oda 2’ye geçti. Can, Oda 2’de admin.",
     y: "Oda 1’deki olayı gerekçe gösterip oyuncuyu Oda 2’de banlar.",
-    g: "Ban atamaz. #oyuncu-takip kanalına “Oda 1 mrtimp adk (sebep)” diye yazar. Süreklilik varsa #ceza-başvuru kanalına iletir.",
+    g: "Ban atamaz. #oyuncu-takip kanalına “Oda 1 mrtimp (sebep)” diye yazar. Süreklilik varsa #ceza-başvuru kanalına iletir.",
     k: "“Odada olan odada kalır.”" },
   { t: "Adminle tartışmaya çekme", d: "Oyuncu Can’ı odada tartışmaya çekmeye çalışıyor ve uyarılara rağmen uzatıyor.",
     y: "Can tartışmaya girer ve kavgayı büyütür.",
-    g: "Bir kez uyarır. Konu uzarsa ortamı soğutmak için 3 dakika mute atar.",
+    g: "Bir kez uyarır. Konu uzarsa ortamı soğutmak için !susun komutuyla 3 dakika mute atar.",
     k: "Admin oyuncuyla tartışmaz, sadece uyarır ve gerekirse mute atar." },
   { t: "“Rankım sıfırlandı” iddiası", d: "Bir oyuncu odada rankının sıfırlandığını söylüyor.",
     y: "Konuyu odada çözmeye çalışır.",
@@ -284,9 +323,17 @@ const cases = [
     y: "Hemen ban atar.",
     g: "Kasıtlıysa ban atar. Ağır acemiyse sadece kickler. Emin değilse odada kalıp rec izler.",
     k: "Kasti troll direkt bandır, kararsızsan önce izle." },
+  { t: "Avatar silinmedi", d: "Bir oyuncunun avatarı uygunsuz, ama oyuncu silmiyor.",
+    y: "Oyuncuyu odadan kickler.",
+    g: "!avatarınısil (id) komutuyla avatarı siler.",
+    k: "Avatar silmeyen oyuncuyu kicklemek doğru değildir." },
+  { t: "“Vay piç” ve “troll piç”", d: "İki oyuncu aynı kelimeyi kullanıyor. Biri gol atan arkadaşını över, diğeri trollüyor.",
+    y: "İkisine de aynı cezayı verir.",
+    g: "Övgüdeki “vay piç ne goll attın”a ceza vermez. “Çık lan troll piç” diyeni ADK’dan banlar.",
+    k: "Normal şartlarda piç ADK’dır; övgü ve şaka amaçlı kullanım ADK sayılmaz." },
   { t: "#admin-çağır bildirimi", d: "Kanala bir çağrı düştü.",
     y: "Herkes odaya koşar, iki admin birden müdahale eder.",
-    g: "Can mesaja emoji bırakır ve odaya tek admin gider. 5 dakika içinde logları kontrol edip müdahale eder.",
+    g: "Can mesaja tik bırakır, odaya gitmeden önce logları kontrol eder, sonra odaya girip işlem yapar. Odaya tek admin gider.",
     k: "En geç 5 dakika içinde müdahale edilir. Emojili çağrıya başka admin girmez." }
 ];
 
