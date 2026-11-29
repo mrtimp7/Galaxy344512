@@ -187,7 +187,7 @@ summary:hover{color:var(--star)}
   <p class="ch-intro">Odada ve dışarıda geçerli çerçeve.</p>
   <ul class="plain">
     <li><b>Nick.</b> Odalara yalnızca Discord hesabınıza bağlı nick ile girilir. Farklı nick yasaktır.</li>
-    <li><b>Odada olan odada kalır.</b> Başka odada küfür edip kaçan oyuncuyu, şu an oynadığı odada banlayamazsınız. Süreklilik varsa #ceza-başvuru kanalına iletin.</li>
+    <li><b>Odada olan odada kalır.</b> Başka odada küfür edip kaçan oyuncuyu, şu an oynadığı odada banlayamazsınız. Bunun yerine #oyuncu-takip kanalına yazın. Örnek: <code>Oda 1 mrtimp (sebep)</code>. Süreklilik varsa #ceza-başvuru kanalına iletin.</li>
     <li><b>!vote.</b> Adminler oyun içinde <code>!vote</code> kullanamaz. Bu komut yalnızca oyuncular içindir.</li>
     <li><b>Dış ban ve mute.</b> Discord üzerinden ban veya mute atma yetkisi yalnızca Mor Admin rolü ve üstündedir.</li>
     <li><b>Kara liste.</b> İhlalin süreklilik göstermesi gerekir. #ceza-başvuru kanalında şablonu doldurup onay için sırayla Oda Admini, Admin, Admin Sorumlusu, Üst Düzey Sorumlu ve Yönetici rollerini etiketleyin.</li>
@@ -266,7 +266,7 @@ const cases = [
     k: "“Ez” ve “bb” süreklilik kazanırsa kademeli mute uygulanır." },
   { t: "Oda 1’den Oda 2’ye kaçan oyuncu", d: "Oyuncu Oda 1’de ağır küfür edip Oda 2’ye geçti. Can, Oda 2’de admin.",
     y: "Oda 1’deki olayı gerekçe gösterip oyuncuyu Oda 2’de banlar.",
-    g: "Ban atamaz. Süreklilik varsa #ceza-başvuru kanalına bildirir.",
+    g: "Ban atamaz. #oyuncu-takip kanalına “Oda 1 mrtimp adk (sebep)” diye yazar. Süreklilik varsa #ceza-başvuru kanalına iletir.",
     k: "“Odada olan odada kalır.”" },
   { t: "Adminle tartışmaya çekme", d: "Oyuncu Can’ı odada tartışmaya çekmeye çalışıyor ve uyarılara rağmen uzatıyor.",
     y: "Can tartışmaya girer ve kavgayı büyütür.",
