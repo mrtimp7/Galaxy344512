@@ -158,10 +158,23 @@ summary:hover{color:var(--star)}
   <h2 class="ch">3. Ceza ilkeleri</h2>
   <p class="ch-intro">Cezanın büyüklüğü ihlalin türüne göre değişir.</p>
 
+  <h3>Genel davranış</h3>
+  <ul class="plain">
+    <li><b>Provokasyon.</b> “Ez”, “malsın” gibi ifadelerle oyuncuları provoke etmek: 3 dakika mute, 6 dakika mute, sonra ban.</li>
+    <li><b>Ailevi, dini, milli küfür ve ırkçılık.</b> Direkt ban.</li>
+    <li><b>Diğer küfürler.</b> İlk kural kapsamına girer: kademeli mute.</li>
+    <li><b>Dini nick ve avatar.</b> Direkt ban. Uyarı yapılmaz.</li>
+    <li><b>Siyasi veya müstehcen nick ve avatar.</b> Uyarılır, kicklenir. Tekrar ederse ban.</li>
+    <li><b>Hile ve troll.</b> Kasıtlı kk, takım arkadaşının topuna dalma, golünü engelleme gibi davranışlarda ban.</li>
+    <li><b>Troll şikayeti.</b> Önce maç kayıtlarına bakılır, sonra işlem yapılır.</li>
+  </ul>
+
   <h3>Direkt ban gerektiren durumlar</h3>
   <ul class="plain">
     <li>Ailevi, dini, Atatürk başta olmak üzere tarihi ve milli değerlere küfür veya hakaret.</li>
-    <li>Kasti ve kararlı şekilde oyunu sabote eden (troll) oyuncular.</li>
+    <li>Hile ve kasıtlı troll: kasıtlı kk, takım arkadaşının topuna dalma, golünü engelleme gibi davranışlar.</li>
+    <li>Irkçılık.</li>
+    <li>Dini içerikli nick ve avatar.</li>
   </ul>
 
   <h3>Kademeli mute</h3>
@@ -202,13 +215,21 @@ summary:hover{color:var(--star)}
   <p class="ch-intro">Hızlı müdahale ve kapalı kapı iletişimi.</p>
   <ul class="plain">
     <li><b>5 dakika kuralı.</b> #admin-çağır kanalındaki bildirime en geç 5 dakika içinde müdahale edilir.</li>
-    <li><b>Önce log, sonra giriş.</b> Çağrıya tik attıktan sonra ilgili odanın logları kontrol edilmeden odaya gidilmez. Önce log kontrol edilir, ardından odaya girilip işlem yapılır.</li>
+    <li><b>Önce log, sonra giriş.</b> Çağrıya tik attıktan sonra ilgili odanın logları 10-15 saniye kontrol edilir. Logları kontrol etmeden odaya gidilmez. Ardından odaya girilip işlem yapılır. Aynı çağrıya birden fazla admin gitmez.</li>
     <li><b>Emoji bırakma.</b> Bildirimi alan admin mesaja emoji bırakır. Emoji bırakılan çağrıya başka admin müdahale etmez.</li>
     <li><b>Gizli iletişim.</b> Odada yalnızca adminlerin göreceği mesaj için <code>!a &lt;mesajınız&gt;</code> kullanın. Örnek: <code>!a sa</code>.</li>
     <li><b>Yazışmayı kapatma.</b> <code>!susun</code> ile odadaki yazışmaları yalnızca adminler görür. <code>!konuşun</code> ile bu durum kaldırılır.</li>
     <li><b>Admin tartışması yasak.</b> Odalarda adminler birbiriyle tartışamaz. Şikayet varsa Discord üzerinden yetkililere iletilir.</li>
     <li><b>DM yasak.</b> Sorun yaşayan oyuncuları Discord bileti (ticket) açmaya yönlendirin. Yetkililere DM ile yazmayın.</li>
     <li><b>Üslup.</b> Oyuncularla konuşurken özenli olun. Adminler hiçbir üyeden üstün değildir. Üslup şikayetleri admin aleyhine değerlendirilir, bu yüzden diyaloğu seviyeli tutun.</li>
+  </ul>
+  <h3>Yetki kullanımı ve disiplin</h3>
+  <ul class="plain">
+    <li><b>Kara liste.</b> Sürekli trolleyen veya küfür eden oyuncular için kara liste talebi açılır.</li>
+    <li><b>Admin tartışması yok.</b> Odada adminler tartışmaz. Konuşmalar <code>!a</code> ile yapılır.</li>
+    <li><b>Oyuncuyla tartışma yok.</b> Konu uzuyorsa oyuncu ticket’a yönlendirilir.</li>
+    <li><b>Kargaşada.</b> Oda karışırsa <code>!susun</code> ve <code>!konuşun</code> komutlarını kullanın.</li>
+    <li><b>Eşit davranış.</b> Tüm oyunculara eşit davranın.</li>
   </ul>
 </section>
 
@@ -228,8 +249,9 @@ summary:hover{color:var(--star)}
   <h3>Oda seviyeleri</h3>
   <ul class="plain">
     <li><b>Acemi odası.</b> Ağır acemiler hariç tüm oyuncular oynayabilir.</li>
-    <li><b>Ağır acemi odası.</b> Yalnızca ağır acemiler oynayabilir; gerisi banlanır. Ancak oyuncu ağır acemi odasında oynamadığı sürece, sırf “üst odaya git” diye kimse banlanamaz.</li>
-    <li><b>HP, Orta ve Orta Acemi odaları.</b> Seviyesi yetersiz oyuncular alt odalara gönderilir.</li>
+    <li><b>Ağır acemi odaları (1-6).</b> Yalnızca ağır acemiler oynayabilir. Oda seviyesinden iyi oyuncular açıklama yazılarak banlanır. Ancak oyuncu ağır acemi odasında oynamadığı sürece, sırf “üst odaya git” diye kimse banlanamaz.</li>
+    <li><b>Acemi ve orta acemi odaları (7-14).</b> Oda seviyesinden kötü oyuncular uyarılır ve kicklenir. Tekrar girerse ban.</li>
+    <li><b>Orta ve HP odaları (15-16).</b> Oda seviyesinden kötü oyuncular açıklama yazılarak banlanır.</li>
     <li><b>Yetersiz seviyedeki oyuncular.</b> Üst odalarda oynamaları yönünde kimseye tavsiye verilmez.</li>
     <li><b>HP oyuncular.</b> Ağır acemi odaları hariç her odada oynayabilir.</li>
   </ul>
@@ -331,9 +353,45 @@ const cases = [
     y: "İkisine de aynı cezayı verir.",
     g: "Övgüdeki “vay piç ne goll attın”a ceza vermez. “Çık lan troll piç” diyeni ADK’dan banlar.",
     k: "Normal şartlarda piç ADK’dır; övgü ve şaka amaçlı kullanım ADK sayılmaz." },
+  { t: "Provokasyon", d: "Bir oyuncu rakibini kışkırtmak için “malsın” diye yazıyor.",
+    y: "Direkt ban atar.",
+    g: "3 dakika mute atar. Devam ederse 6 dakika, sonra ban.",
+    k: "Oyuncuları provoke eden ifadelerde 3 dk, 6 dk ve ban sırası uygulanır." },
+  { t: "Dini içerikli nick", d: "Bir oyuncunun nicki dini bir içerik taşıyor.",
+    y: "Önce uyarır, oyuncuyu kickler.",
+    g: "Direkt ban atar. Uyarı yapılmaz.",
+    k: "Dini içerikli nick ve avatarlarda direkt ban uygulanır." },
+  { t: "Irkçı yorum", d: "Bir oyuncu sohbette ırkçı bir yorum yapıyor.",
+    y: "Mute atıp konuyu kapatır.",
+    g: "Direkt ban atar.",
+    k: "Irkçılık direkt ban gerektirir." },
+  { t: "Golü engelleyen oyuncu", d: "Bir oyuncu takım arkadaşının golünü kasten engelliyor.",
+    y: "Uyarıp bekler.",
+    g: "Önce maç kayıtlarına bakar, kasıtlıysa ban atar.",
+    k: "Hile ve kasıtlı troll ban gerektirir. Troll şikayetlerinde önce maç kayıtlarına bakılır." },
+  { t: "Ağır acemi odasında iyi oyuncu", d: "Ağır acemi odasında oda seviyesinden çok daha iyi bir oyuncu var.",
+    y: "Uyarır ve kicker.",
+    g: "Açıklama yazarak banlar.",
+    k: "Ağır acemi odalarında (1-6) oda seviyesinden iyi oyuncular açıklama yazılarak banlanır." },
+  { t: "Acemi odasında kötü oyuncu", d: "Oyuncu daha önce kicklenmiş ve şimdi aynı odaya tekrar girmiş.",
+    y: "Tekrar girse de yeniden sadece kick atar.",
+    g: "Tekrar girdiği için ban atar.",
+    k: "Acemi ve orta acemi odalarında (7-14) kötü oyuncular uyarılır, kicklenir. Tekrar girerse ban." },
+  { t: "Sürekli trolleyen oyuncu", d: "Bir oyuncu her maçta trolleyip küfür ediyor. Bu durum sürekli tekrar ediyor.",
+    y: "Her seferinde kendi kararıyla ban atar.",
+    g: "#ceza-başvuru kanalında kara liste şablonunu doldurup onay bekler.",
+    k: "Sürekli trolleyen ve küfür eden oyuncular için kara liste talebi açılır." },
+  { t: "Oda içinde admin tartışması", d: "İki admin odada birbirine çıkıyor.",
+    y: "Oyuncuların önünde tartışmaya devam eder.",
+    g: "Tartışmayı kapatır. Gerekirse !a ile kısa bilgi paylaşır. Şikayeti Discord üzerinden iletir.",
+    k: "Odada adminlerin tartışması yasaktır. Yazışmalar !a ile yapılır." },
+  { t: "Oda karıştı", d: "Odada herkes birden bağırıyor, kargaşa çıktı.",
+    y: "Herkese tek tek mute atmaya çalışır.",
+    g: "!susun ile odayı susturur, sakinleşince !konuşun ile yazışmayı açar.",
+    k: "Kargaşada !susun ve !konuşun komutları kullanılır." },
   { t: "#admin-çağır bildirimi", d: "Kanala bir çağrı düştü.",
     y: "Herkes odaya koşar, iki admin birden müdahale eder.",
-    g: "Can mesaja tik bırakır, odaya gitmeden önce logları kontrol eder, sonra odaya girip işlem yapar. Odaya tek admin gider.",
+    g: "Can mesaja tik bırakır, odaya gitmeden önce logları 10-15 saniye kontrol eder, sonra odaya girip işlem yapar. Odaya tek admin gider.",
     k: "En geç 5 dakika içinde müdahale edilir. Emojili çağrıya başka admin girmez." }
 ];
 
